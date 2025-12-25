@@ -1,0 +1,22 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.git/
+.gitignore
+# Аудио файлы не исключаем, они нужны для работы
+# Но исключаем большие выходные файлы
+output*.wav
+cloned_voice_output.wav
+*.log
+.DS_Store
+# Исключаем старые Dockerfile варианты
+Dockerfile.optimized
+Dockerfile.backup
