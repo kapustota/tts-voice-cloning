@@ -1,18 +1,14 @@
-version: '3.8'
 
 services:
-  tts:
+  voice_clone:
     build: .
     image: voice-clone-tts
+    working_dir: /app
     volumes:
-      # Монтируем текущую директорию для входных/выходных файлов
-      - .:/app/data
-      # Кэш моделей TTS (сохраняется между запусками)
+      - ./input:/app/input
+      - ./output:/app/output
       - tts-models-cache:/root/.local/share/tts
-    # Команда по умолчанию (можно переопределить)
-    command: python voice_clone.py /app/data/audio_2025-12-24_19-26-06.ogg "this is a test message for my fellow friends from georgia"
 
 volumes:
-  # Именованный volume для кэширования моделей
   tts-models-cache:
 
